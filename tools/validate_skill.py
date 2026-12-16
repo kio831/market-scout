@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Market Scout skill package self-check (v5.0.0).
+Market Scout skill package self-check (v5.0.1).
 
 Usage:
     python tools/validate_skill.py [skill_dir] [--dev|--release]
@@ -33,9 +33,11 @@ Checks:
   11. Release artifact check only in --release mode.
 Exit code 0 = all passed; 1 = errors found.
 """
+import json
 import re
 import sys
 from pathlib import Path
+from verify_source_sync import compare
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -118,11 +120,13 @@ EXPECTED = [
     "tools/test_v5_orchestrator.py",
     "tools/test_v5_e2e.py",
     "tools/verify_source_sync.py",
+    "tools/test_release_guard.py",
 ]
 
 # Release-phase artifacts (only required in --release mode; publish stage)
 RELEASE_EXPECTED = [
-    "releases/market-scout-v5.0.0.zip",
+    "releases/market-scout-v5.0.1.zip",
+    "releases/market-scout-v5.0.1.skill",
 ]
 
 # ---- Required keywords per v2 artifact (must ALL appear) ---------------------
@@ -172,7 +176,7 @@ V3_REQUIRED_KEYWORDS = {
     "templates/v3-report.md": ["MARKET SCOUT V3", "Market Evidence", "Pain Point", "Competition", "MVP Blueprint", "Action Plan"],
     "examples/v3-decision-run.md": ["Opportunity Score", "Action Plan"],
     "examples/v3-crowded-market.md": ["切入空间", "Opportunity Score"],
-    "USER_GUIDE.md": ["v3.0.0", "RECOMMENDED", "18 个", "16 个"],
+    "USER_GUIDE.md": ["v3.0.0", "RECOMMENDED"],
 }
 for _k, _v in V3_REQUIRED_KEYWORDS.items():
     REQUIRED_KEYWORDS.setdefault(_k, []).extend(_v)
@@ -298,7 +302,23 @@ LEGACY_MUST_KEEP = [
 
 REF_PATTERN = re.compile(r"(?:references|templates|examples|orchestrator|specialists)/[A-Za-z0-9_\-]+\.md")
 VERSION_TOP = {"SKILL.md": "v4.0.0", "USER_GUIDE.md": "v4.0.0", "README.md": "v4.0.0"}
-VERSION_TOP_V5 = {"SKILL.md": "v5.0.0", "CHANGELOG.md": "5.0.0"}
+VERSION_TOP_V5 = {"SKILL.md": "# Market Scout (v5.0.1)", "CHANGELOG.md": "## [5.0.1]",
+                  "USER_GUIDE.md": "# Market Scout 用户使用说明（v5.0.1）"}
+
+
+def validate_frontmatter(text: str) -> None:
+    """Check the package's supported YAML subset: name and a JSON-quoted string."""
+    lines = text.splitlines()
+    if len(lines) < 4 or lines[0] != "---" or lines[3] != "---":
+        raise ValueError("expect opening fence, name, description and closing fence")
+    if lines[1] != "name: market-scout" or not lines[2].startswith("description: "):
+        raise ValueError("expect name: market-scout and description")
+    try:
+        description = json.loads(lines[2][len("description: "):])
+    except json.JSONDecodeError as exc:
+        raise ValueError("description must be a double-quoted string") from exc
+    if not isinstance(description, str) or not description.strip() or len(description) > 1024:
+        raise ValueError("description must be a non-empty string of at most 1024 characters")
 
 
 def main() -> int:
@@ -344,18 +364,31 @@ def main() -> int:
         if rel not in known:
             warnings.append(f"[extra md] {rel} (not in manifest)")
 
+    if release_mode:
+        package, alternate = [root / rel for rel in RELEASE_EXPECTED]
+        if package.is_file() and alternate.is_file():
+            if package.read_bytes() != alternate.read_bytes():
+                errors.append("[release] ZIP and .skill are not byte-identical")
+            else:
+                ok("ZIP and .skill are byte-identical")
+            try:
+                _, _, differences = compare(root, package)
+            except (OSError, ValueError) as exc:
+                errors.append(f"[release] invalid package: {exc}")
+            else:
+                errors.extend(f"[release] {item}" for item in differences)
+                if not differences:
+                    ok("package and source match")
+
     # 2. frontmatter
     skill = root / "SKILL.md"
     if skill.exists():
-        head = skill.read_text(encoding="utf-8")[:800]
-        if not re.search(r"^---\s*$", head, re.M):
-            errors.append("[frontmatter] SKILL.md missing --- fences")
-        if not re.search(r"^name:\s*market-scout\s*$", head, re.M):
-            errors.append("[frontmatter] SKILL.md missing 'name: market-scout'")
-        if not re.search(r"^description:\s*\S+", head, re.M):
-            errors.append("[frontmatter] SKILL.md missing description")
+        try:
+            validate_frontmatter(skill.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(f"[frontmatter] SKILL.md: {exc}")
         else:
-            ok("frontmatter name/description present")
+            ok("valid SKILL.md frontmatter")
 
     # 2b. template placeholder residue scan (v4.0.0 cleanup rule)
     placeholder_tokens = ("__BT__", "__XX__")

@@ -10,13 +10,13 @@
 
 **Discover. Validate. Decide. Act.**
 
-[![Version](https://img.shields.io/badge/version-v5.0.0-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v5.0.1-blue)](./CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 ![Type](https://img.shields.io/badge/type-Agent%20Skill-orange)
 ![Platform](https://img.shields.io/badge/platform-Any%20Markdown%20Agent-lightgrey)
 ![Status](https://img.shields.io/badge/status-Orchestrated%20System-brightgreen)
 
-[⬇ 下载 V5.0.0](./releases/market-scout-v5.0.0.zip) · [安装](#-安装) · [快速开始](#-快速开始) · [V5 核心](#-v5--orchestrator--expert-specialists) · [路由](#-how-v5-works--routing) · [版本演进](#-版本演进) · [项目结构](#-project-structure)
+[⬇ 下载 V5.0.1](./releases/market-scout-v5.0.1.zip) · [安装](#-安装--installation) · [快速开始](#-快速开始--quick-start) · [V5 核心](#-v5--orchestrator--expert-specialists) · [路由](#-how-v5-works--routing-路由) · [版本演进](#-version-evolution-版本演进) · [项目结构](#-documentation--项目结构--repository-structure)
 
 </div>
 
@@ -342,7 +342,7 @@ Context 中已完成 Score → 从 SCORED 继续 → VALIDATION（不从头重�
 
 **方式一：拖拽一键安装（推荐）**
 
-1. 下载并解压 [market-scout-v5.0.0.zip](./releases/market-scout-v5.0.0.zip)，取出其中的 `market-scout` 文件夹（部分客户端支持直接拖 zip）。
+1. 下载并解压 [market-scout-v5.0.1.zip](./releases/market-scout-v5.0.1.zip)，取出其中的 `market-scout` 文件夹（部分客户端支持直接拖 zip）。
 2. 拖入 AI 客户端的「技能 / 一键安装」入口；不支持时改用方式二。
 3. 按「验证安装」确认版本。
 
@@ -357,7 +357,7 @@ Context 中已完成 Score → 从 SCORED 继续 → VALIDATION（不从头重�
 
 > 装过旧版：V5 向下兼容、V1-V4 能力全部保留；部分平台同名目录不覆盖，建议先删除旧 `market-scout` 文件夹再安装。
 
-**验证安装**：打开安装后的 `SKILL.md`，同时搜到 `V5 Orchestrator`、`MarketScoutContext` 和 `specialists/` = V5.0.0；再运行 `tools/validate_skill.py --dev` = 开发完整性通过。
+**验证安装**：打开安装后的 `SKILL.md`，同时搜到 `V5 Orchestrator`、`MarketScoutContext` 和 `specialists/`，并确认标题为 `Market Scout (v5.0.1)`；再运行 `tools/validate_skill.py --dev` = 开发完整性通过。
 
 ## ⚡ 快速开始 / Quick Start
 
@@ -386,7 +386,7 @@ Context 中已完成 Score → 从 SCORED 继续 → VALIDATION（不从头重�
 ## 📚 Documentation & 项目结构 / Repository Structure
 
 - [USER_GUIDE.md](./USER_GUIDE.md) — 用户安装与使用说明
-- [CHANGELOG.md](./CHANGELOG.md) — 版本变更记录（v1.0 → v1.1 → v2.0.0 → v3.0.0 → v3.1.0 → v4.0.0 → v5.0.0）
+- [CHANGELOG.md](./CHANGELOG.md) — 版本变更记录（v1.0 → v1.1 → v2.0.0 → v3.0.0 → v3.1.0 → v4.0.0 → v5.0.0 → v5.0.1）
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — 贡献指南
 
 ```
@@ -410,8 +410,8 @@ market-scout/
 │   ├── test_v5_orchestrator.py # V5 架构测试（A-G）
 │   └── test_v5_e2e.py          # V5 端到端行为测试（E2E-01..08 + R1-R4）
 ├── releases/
-│   ├── market-scout-v5.0.0.zip    # ✅ V5.0.0 正式安装包
-│   └── market-scout-v5.0.0.skill  # ✅ 同内容 .skill 格式
+│   ├── market-scout-v5.0.1.zip    # ✅ V5.0.1 正式安装包
+│   └── market-scout-v5.0.1.skill  # ✅ 同内容 .skill 格式
 └── website/
     └── index.html              # 项目落地页（可挂 GitHub Pages）
 ```
@@ -420,8 +420,9 @@ market-scout/
 
 | 文件 | 说明 |
 |---|---|
-| [market-scout-v5.0.0.zip](./releases/market-scout-v5.0.0.zip) | 正式安装包（zip） |
-| [market-scout-v5.0.0.skill](./releases/market-scout-v5.0.0.skill) | 同上内容（.skill 格式，与 zip 字节一致） |
+| [market-scout-v5.0.1.zip](./releases/market-scout-v5.0.1.zip) | 正式安装包（zip） |
+| [market-scout-v5.0.1.skill](./releases/market-scout-v5.0.1.skill) | 同上内容（.skill 格式，与 zip 字节一致） |
+| [market-scout-v5.0.0.zip](./releases/market-scout-v5.0.0.zip) | 历史版本：V5.0.0（原安装包保留） |
 | [market-scout-v4.0.0.zip](./releases/market-scout-v4.0.0.zip) | 历史版本：V4.0.0（Validation Engine） |
 
 ## 🗺 Roadmap
@@ -434,7 +435,8 @@ market-scout/
 | v3.0.0 | ✅ 已发布 | Evidence → Score → Decision：证据三态、三档决策、MVP、行动计划 |
 | v3.1.0 | ✅ 已发布 | Rubric / Confidence / Hard Gates / Coverage / Evidence-driven Action |
 | v4.0.0 | ✅ 已发布 | Validation Engine：判断 → 最低成本验证 → 真实结果 → 重新判断 |
-| **v5.0.0** | **🚀 当前版本** | **Orchestrator + Expert Specialists：路由、状态机、统一 Context、四种调度模式** |
+| v5.0.0 | ✅ 已发布 | Orchestrator + Expert Specialists：路由、状态机、统一 Context、四种调度模式 |
+| **v5.0.1** | **🚀 当前版本** | **修复技能加载、发布校验与导航；原有工作流不变** |
 | 后续迭代 | 📋 规划中 | 仅针对 Bug / 稳定性 / 真实用户反馈 / 规则优化，不再新增大型功能 |
 
 ## 🤝 Contributing & License

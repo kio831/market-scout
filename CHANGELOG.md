@@ -5,6 +5,14 @@ All notable changes to Market Scout are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.1] - 2026-12-16
+
+### Fixed
+
+- 修复 `SKILL.md` 的 YAML 元数据并缩短技能描述，避免严格遵循 Agent Skills 规范的客户端在读取入口时失败。原有能力说明、路由、评分、硬门槛与验证规则保留。
+- 自检现在拒绝无效的技能元数据；发布检查同时验证两种安装包字节一致、压缩包与仓库源码一致，并忽略本地 Git 元数据。
+- 修正 GitHub README 的章节导航，以及使用说明和项目介绍页的安装包版本提示。
+
 ## [5.0.0] - 2026-09-11
 
 > V5 是在 V4 基础上的 **Orchestrator + Specialist 架构升级**：不重写任何核心逻辑，把验证过的流程封装成"总控 + 专家"能力层。

@@ -1,10 +1,10 @@
-# Market Scout 用户使用说明（v5.0.0）
+# Market Scout 用户使用说明（v5.0.1）
 
 > 本说明面向拿到安装包的人：先看完"怎么装"，再看"怎么用"。有问题翻最后的 FAQ。
 
 ## 1. 这是什么
 
-**Market Scout（市场侦察兵）v5.0.0** 是一个 AI Agent 技能（Skill），不是"AI 赚钱项目生成器"。
+**Market Scout（市场侦察兵）v5.0.1** 是一个 AI Agent 技能（Skill），不是"AI 赚钱项目生成器"。
 它帮你走完一整条链路：
 
 ```
@@ -39,30 +39,30 @@ FIND 发现：发现问题 → 搜集证据 → 验证需求/付费/竞争/AI �
 ## 3. 怎么安装
 
 你有两种安装包，内容完全一样（同一个压缩包换了扩展名）：
-- `market-scout.zip` — 通用压缩包
-- `market-scout.skill` — 技能包格式
+- `market-scout-v5.0.1.zip` — 通用压缩包
+- `market-scout-v5.0.1.skill` — 技能包格式
 
 ### 方式一：拖拽一键安装（推荐，最快）
 1. 打开你的 AI 客户端 / Agent 平台的"技能"或"一键安装"入口。
-2. 把 `market-scout.skill` 拖进去（提示格式不支持就拖 `market-scout.zip`）。
+2. 把 `market-scout-v5.0.1.skill` 拖进去（提示格式不支持就拖 `market-scout-v5.0.1.zip`）。
 3. 提示成功后进入第 4 节验证。
 
 ### 方式二：手动放入技能目录
-1. 把 `market-scout.zip` 解压，得到一个 `market-scout` 文件夹。
+1. 把 `market-scout-v5.0.1.zip` 解压，得到一个 `market-scout` 文件夹。
 2. 找到你 AI 客户端的技能目录（常见叫 `.user_skills` 或 `skills`）。
 3. 把整个 `market-scout` 文件夹放进去，保证路径是：
    `<技能目录>\market-scout\SKILL.md`（SKILL.md 就在文件夹根下）。
 4. 重启/刷新客户端后进入第 4 节验证。
 
-> 若之前装过 v1.1/v1.0：v2.0.0 为增量升级、向下兼容，但部分平台同名不覆盖，建议先删除旧 `market-scout` 文件夹再装新版。
+> 若之前装过旧版，先备份自定义内容并移出旧 `market-scout` 文件夹，再安装新版。
 
 ## 4. 怎么确认装成功了（很重要）
 
 1. 打开安装后的 `market-scout\SKILL.md`。
 2. 搜索两个词：`Opportunity Score` 和 `值得继续做 RECOMMENDED`。
-3. **搜到 `V5 Orchestrator` 与 `MarketScoutContext` = 已装成 v5.0.0 最新版**；只搜到 `v4-validation.md` = v4.0.0；只搜到 `Monetization & GTM` 和 `值得做 GO` = 还是 v2.0.0；只搜到 `FIRST_PAYMENT` = v1.1；都搜不到 = 旧版，先卸载重装。
+3. **标题为 `Market Scout (v5.0.1)`，且搜到 `V5 Orchestrator` 与 `MarketScoutContext` = 补丁版已就位**；只搜到 `v4-validation.md` = v4.0.0；只搜到 `Monetization & GTM` 和 `值得做 GO` = 还是 v2.0.0；只搜到 `FIRST_PAYMENT` = v1.1；都搜不到 = 旧版，先卸载重装。
 
-另外可以核对文件数：`references/` 应有 18 个、`templates/` 应有 16 个、`examples/` 应有 6 个，根目录 3 个说明文档，另有 `tools/` 里 1 个自检脚本。
+有 Python 时，可运行 `python tools/validate_skill.py --dev` 检查解压后的文件；普通使用不需要额外依赖。
 
 ## 5. 怎么开始使用
 
